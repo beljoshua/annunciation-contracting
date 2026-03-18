@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Annunciation Contracting LLC | New Orleans Home Renovation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --black:#0D0C0A;--dark:#141210;--panel:#1C1A16;--panel2:#221F1A;
+      --gold:#C9A84C;--gold2:#A8872A;--gold-light:#E8C97A;--cream:#F5EDD6;
+      --white:#FDFAF3;--muted:#8A7D65;--border:rgba(201,168,76,0.18);
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Cormorant Garamond',serif;background:var(--black);color:var(--cream);overflow-x:hidden;}
+
+    /* GRAIN */
+    body::after{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      opacity:0.5;mix-blend-mode:overlay;
+    }
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      height:70px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 5%;
+      background:rgba(13,12,10,0.95);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+    }
+    .logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:0.04em;color:var(--white);text-decoration:none;display:flex;flex-direction:column;line-height:1.1;}
+    .logo-sub{font-family:'Montserrat',sans-serif;font-size:0.55rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);}
+    .nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;font-family:'Montserrat',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);transition:color 0.2s;}
+    .nav-links a:hover{color:var(--gold);}
+    .nav-cta{border:1px solid var(--gold)!important;color:var(--gold)!important;padding:8px 20px;transition:background 0.2s!important;}
+    .nav-cta:hover{background:var(--gold)!important;color:var(--black)!important;}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+    .burger span{display:block;width:24px;height:1px;background:var(--cream);}
+    .mob{display:none;position:fixed;top:70px;left:0;right:0;z-index:99;background:var(--dark);border-bottom:1px solid var(--border);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;}
+    .mob.open{display:flex;}
+    .mob a{text-decoration:none;font-family:'Montserrat',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream);}
+    .mob a:hover{color:var(--gold);}
+
+    /* ORNAMENT */
+    .orn{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;}
+    .orn-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+    .orn-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+
+    /* HERO */
+    .hero{
+      position:relative;min-height:100vh;
+      display:flex;align-items:center;padding:110px 5% 80px;
+      overflow:hidden;
+    }
+    .hbg{
+      position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 80% 70% at 60% 40%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        linear-gradient(180deg,#0D0C0A 0%,#111009 60%,#0D0C0A 100%);
+    }
+    .hbg::before{
+      content:'';position:absolute;inset:0;
+      background-image:
+        linear-gradient(var(--border) 1px,transparent 1px),
+        linear-gradient(90deg,var(--border) 1px,transparent 1px);
+      background-size:80px 80px;
+      opacity:0.4;
+    }
+    /* arch shape */
+    .harch{
+      position:absolute;right:5%;top:50%;transform:translateY(-50%);
+      width:340px;height:460px;
+      border:1px solid rgba(201,168,76,0.15);
+      border-radius:170px 170px 0 0;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+      background:rgba(201,168,76,0.03);
+    }
+    .harch::before{
+      content:'';position:absolute;inset:12px;
+      border:1px solid rgba(201,168,76,0.08);
+      border-radius:158px 158px 0 0;
+    }
+    .arch-num{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:900;color:var(--gold);line-height:1;opacity:0.9;}
+    .arch-label{font-family:'Montserrat',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.6;}
+    .arch-div{width:40px;height:1px;background:var(--gold);opacity:0.4;}
+
+    .hc{position:relative;z-index:2;max-width:620px;}
+    .htag{
+      display:inline-flex;align-items:center;gap:10px;margin-bottom:1.5rem;
+      font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:700;
+      letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
+      opacity:0;animation:fadeUp 0.6s 0.1s forwards;
+    }
+    .htag::before,.htag::after{content:'';display:block;width:20px;height:1px;background:var(--gold);}
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(3rem,7vw,5.5rem);font-weight:900;
+      line-height:1.05;color:var(--white);
+      margin-bottom:0.5rem;
+      opacity:0;animation:fadeUp 0.7s 0.25s forwards;
+    }
+    h1 em{font-style:italic;color:var(--gold-light);}
+    .hsub{
+      font-size:1.2rem;line-height:1.8;color:var(--muted);font-weight:400;font-style:italic;
+      max-width:480px;margin:1.2rem 0 2.2rem;
+      opacity:0;animation:fadeUp 0.7s 0.4s forwards;
+    }
+    .hsub strong{color:var(--cream);font-style:normal;font-weight:600;}
+    .hbtns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s 0.55s forwards;}
+    .btn-gold{
+      display:inline-block;text-decoration:none;
+      background:var(--gold);color:var(--black);
+      padding:14px 34px;font-family:'Montserrat',sans-serif;
+      font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+      border:none;cursor:pointer;transition:background 0.2s,transform 0.15s;
+    }
+    .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+    .btn-ghost{
+      display:inline-block;text-decoration:none;
+      background:transparent;color:var(--cream);
+      padding:13px 34px;font-family:'Montserrat',sans-serif;
+      font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;
+      border:1px solid rgba(245,237,214,0.25);transition:border-color 0.2s,color 0.2s;
+    }
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+    .hstats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s 0.7s forwards;}
+    .sn{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;}
+    .sl{font-family:'Montserrat',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+    .sdiv{width:1px;background:var(--border);align-self:stretch;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    /* DIVIDER */
+    .divider{display:flex;align-items:center;gap:16px;padding:0 5%;margin:0;}
+    .div-line{flex:1;height:1px;background:var(--border);}
+    .div-ornament{font-size:1.2rem;color:var(--gold);opacity:0.6;}
+
+    /* SECTIONS */
+    section{position:relative;z-index:2;padding:90px 5%;}
+    .eyebrow{
+      font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:700;
+      letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);
+      margin-bottom:0.8rem;display:flex;align-items:center;gap:10px;
+    }
+    .eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+    h2{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2rem,4.5vw,3rem);font-weight:700;
+      line-height:1.1;color:var(--white);margin-bottom:1rem;
+    }
+    h2 em{font-style:italic;color:var(--gold-light);}
+    .lead{font-size:1.1rem;line-height:1.85;color:var(--muted);max-width:520px;font-style:italic;}
+
+    /* SERVICES */
+    #services{background:var(--dark);}
+    .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;margin-top:3.5rem;background:var(--border);}
+    .sc{
+      background:var(--panel);padding:2.5rem 2rem;
+      transition:background 0.3s;position:relative;overflow:hidden;
+    }
+    .sc::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      transform:scaleX(0);transform-origin:left;transition:transform 0.4s;
+    }
+    .sc:hover{background:var(--panel2);}
+    .sc:hover::before{transform:scaleX(1);}
+    .sc-icon{font-size:1.6rem;margin-bottom:1.2rem;display:block;}
+    .sc-name{
+      font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;
+      color:var(--white);margin-bottom:0.6rem;
+    }
+    .sc-desc{font-size:0.95rem;line-height:1.75;color:var(--muted);font-style:italic;}
+
+    /* ABOUT */
+    #about{background:var(--black);}
+    .ai{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .abox{
+      background:var(--panel);
+      border:1px solid var(--border);
+      padding:3rem;position:relative;
+    }
+    .abox::before{
+      content:'';position:absolute;top:-1px;left:2rem;right:2rem;height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+    .abox::after{
+      content:'';position:absolute;bottom:-1px;left:2rem;right:2rem;height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+    .aquote{
+      font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;
+      color:var(--cream);line-height:1.6;margin-bottom:1.5rem;
+    }
+    .aquote::before{content:'\201C';font-size:3rem;color:var(--gold);line-height:0;vertical-align:-0.6rem;margin-right:4px;}
+    .asig{font-family:'Montserrat',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);}
+    .apts{list-style:none;display:flex;flex-direction:column;gap:1.3rem;margin-top:2rem;}
+    .apt{display:flex;gap:1rem;align-items:flex-start;}
+    .apbullet{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;margin-top:8px;}
+    .aptit{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:2px;}
+    .apd{font-size:0.9rem;color:var(--muted);line-height:1.65;font-style:italic;}
+
+    /* PROCESS */
+    #process{background:var(--dark);}
+    .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem;margin-top:3.5rem;}
+    .pc{position:relative;padding:2rem 1.6rem;border:1px solid var(--border);transition:border-color 0.3s;}
+    .pc:hover{border-color:rgba(201,168,76,0.4);}
+    .pnum{
+      font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;
+      color:rgba(201,168,76,0.15);line-height:1;margin-bottom:1rem;
+    }
+    .pname{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;}
+    .pdesc{font-size:0.9rem;line-height:1.7;color:var(--muted);font-style:italic;}
+
+    /* CONTACT */
+    #contact{background:var(--black);}
+    .ci{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+    .cinfo{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.5rem;}
+    .cit{display:flex;gap:1rem;align-items:flex-start;}
+    .cico{
+      width:40px;height:40px;flex-shrink:0;
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;font-size:1rem;
+    }
+    .clab{font-family:'Montserrat',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+    .cval{font-size:1rem;color:var(--white);font-weight:600;text-decoration:none;font-family:'Cormorant Garamond',serif;display:block;}
+    .cval:hover{color:var(--gold);}
+    .csub{font-size:0.85rem;color:var(--muted);font-style:italic;margin-top:2px;}
+
+    /* FORM */
+    .cf{display:flex;flex-direction:column;gap:1rem;}
+    .fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .fg{display:flex;flex-direction:column;gap:6px;}
+    .fg label{font-family:'Montserrat',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
+    .fg input,.fg textarea,.fg select{
+      background:var(--panel);border:1px solid var(--border);
+      padding:12px 14px;font-size:1rem;color:var(--cream);
+      font-family:'Cormorant Garamond',serif;outline:none;transition:border-color 0.2s;width:100%;
+    }
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);}
+    .fg textarea{resize:vertical;min-height:120px;}
+    .fg select option{background:var(--panel);}
+    .fsub{
+      background:var(--gold);color:var(--black);
+      padding:15px;font-family:'Montserrat',sans-serif;
+      font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+      border:none;cursor:pointer;transition:background 0.2s,transform 0.15s;width:100%;
+    }
+    .fsub:hover{background:var(--gold-light);transform:translateY(-1px);}
+    .fnote{font-family:'Montserrat',sans-serif;font-size:0.7rem;color:var(--muted);text-align:center;}
+    .fsucc{display:none;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3);padding:14px 18px;font-size:0.95rem;color:var(--gold-light);text-align:center;font-style:italic;}
+
+    /* FOOTER */
+    footer{
+      background:var(--dark);border-top:1px solid var(--border);
+      padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:1rem;position:relative;z-index:2;
+    }
+    .flog{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);text-decoration:none;}
+    .flog span{color:var(--gold);}
+    .fcopy{font-family:'Montserrat',sans-serif;font-size:0.7rem;color:var(--muted);letter-spacing:0.06em;}
+    .fli{display:flex;gap:1.5rem;}
+    .fli a{font-family:'Montserrat',sans-serif;font-size:0.7rem;color:var(--muted);text-decoration:none;letter-spacing:0.06em;transition:color 0.2s;}
+    .fli a:hover{color:var(--gold);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .nav-links{display:none;}.burger{display:flex;}
+      .harch{display:none;}
+      .ai{grid-template-columns:1fr;gap:3rem;}
+      .ci{grid-template-columns:1fr;gap:2.5rem;}
+      .fr{grid-template-columns:1fr;}
+    }
+    @media(max-width:600px){
+      section{padding:65px 5%;}.hero{padding:100px 5% 60px;}
+      footer{padding:2rem 5%;flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    Annunciation Contracting
+    <span class="logo-sub">New Orleans, Louisiana</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Our Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#process" onclick="cm()">Our Process</a>
+  <a href="#contact" onclick="cm()">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg"></div>
+  <div class="harch">
+    <div class="arch-num">1850s</div>
+    <div class="arch-div"></div>
+    <div class="arch-label">Restoring New Orleans<br>Homes to Their<br>Original Glory</div>
+  </div>
+  <div class="hc">
+    <div class="htag">New Orleans · Licensed & Insured</div>
+    <h1>Renovation &amp;<br><em>Restoration</em><br>Done Right.</h1>
+    <p class="hsub">Specialists in bringing <strong>old New Orleans homes</strong> back to life. Historic craftsmanship, modern expertise — from the Garden District to the Marigny.</p>
+    <div class="hbtns">
+      <a href="#contact" class="btn-gold">Request a Free Estimate</a>
+      <a href="tel:5042747508" class="btn-ghost">☎ (504) 274-7508</a>
+    </div>
+    <div class="hstats">
+      <div><div class="sn">NOLA</div><div class="sl">Specialists</div></div>
+      <div class="sdiv"></div>
+      <div><div class="sn">Free</div><div class="sl">Estimates</div></div>
+      <div class="sdiv"></div>
+      <div><div class="sn">Lic'd</div><div class="sl">&amp; Insured</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="div-line"></div><div class="div-ornament">✦</div><div class="div-line"></div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="eyebrow">What We Do</div>
+    <h2>Craftsmanship for <em>Historic Homes</em></h2>
+    <p class="lead">Every old New Orleans home is a piece of history. We treat it that way — restoring original character while building for the next century.</p>
+  </div>
+  <div class="sgrid reveal">
+    <div class="sc"><span class="sc-icon">🏛️</span><div class="sc-name">Historic Restoration</div><p class="sc-desc">Bringing original architectural details back to life — shutters, transoms, facades, millwork, and more. True to the period, built to last.</p></div>
+    <div class="sc"><span class="sc-icon">🪟</span><div class="sc-name">Window & Door Restoration</div><p class="sc-desc">Original windows and doors preserved and restored rather than replaced. We understand what makes old New Orleans architecture irreplaceable.</p></div>
+    <div class="sc"><span class="sc-icon">🔨</span><div class="sc-name">Full Renovations</div><p class="sc-desc">Kitchens, bathrooms, and full interior renovations — modernized where needed, with respect for the bones of the home.</p></div>
+    <div class="sc"><span class="sc-icon">🎨</span><div class="sc-name">Interior & Exterior Painting</div><p class="sc-desc">Proper preparation, quality products, and careful finish work. We know how New Orleans humidity affects paint — and how to do it right.</p></div>
+    <div class="sc"><span class="sc-icon">🧱</span><div class="sc-name">Masonry & Facade Work</div><p class="sc-desc">Brick, stucco, and plaster restoration on New Orleans facades. We repair what others replace, preserving the original character of your home.</p></div>
+    <div class="sc"><span class="sc-icon">🛠️</span><div class="sc-name">General Contracting</div><p class="sc-desc">Licensed and insured for the full scope of home improvement — from small repairs to complete whole-home renovations.</p></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="div-line"></div><div class="div-ornament">✦</div><div class="div-line"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ai">
+    <div class="reveal">
+      <div class="eyebrow">About Us</div>
+      <h2>We Love <em>Old New Orleans</em></h2>
+      <p class="lead">Annunciation Contracting was built on a simple belief — the historic homes of New Orleans deserve to be treated with care, skill, and respect.</p>
+      <ul class="apts">
+        <li class="apt"><div class="apbullet"></div><div><div class="aptit">Historic Home Specialists</div><p class="apd">We understand the unique architecture, materials, and challenges of pre-war New Orleans homes.</p></div></li>
+        <li class="apt"><div class="apbullet"></div><div><div class="aptit">Licensed & Insured</div><p class="apd">Fully licensed contractor in Louisiana. Your investment is protected at every step.</p></div></li>
+        <li class="apt"><div class="apbullet"></div><div><div class="aptit">Honest & Transparent</div><p class="apd">Clear quotes, no hidden costs, and straight communication throughout your project.</p></div></li>
+        <li class="apt"><div class="apbullet"></div><div><div class="aptit">Locally Rooted</div><p class="apd">New Orleans is home. We work here, live here, and take pride in every home we touch.</p></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="abox">
+        <p class="aquote">A careless renovation in the 80s resulted in losing all of the original front windows, transoms, and shutters. We restored all of it — and brought the house back to what it was meant to be.</p>
+        <div class="asig">— Recent Client, Broadway St, New Orleans</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="div-line"></div><div class="div-ornament">✦</div><div class="div-line"></div></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal">
+    <div class="eyebrow">How It Works</div>
+    <h2>A Process Built on <em>Trust</em></h2>
+    <p class="lead">No surprises. No shortcuts. Just honest work done the right way, from the first call to the final walkthrough.</p>
+  </div>
+  <div class="pgrid reveal">
+    <div class="pc"><div class="pnum">I</div><div class="pname">Consultation</div><p class="pdesc">We visit your home, listen to your vision, and assess the scope of work with a careful eye for historic detail.</p></div>
+    <div class="pc"><div class="pnum">II</div><div class="pname">Free Estimate</div><p class="pdesc">A clear, itemized quote with no hidden fees. We explain exactly what will be done and why.</p></div>
+    <div class="pc"><div class="pnum">III</div><div class="pname">Crafted Work</div><p class="pdesc">Our crew gets to work with the right materials, proper techniques, and respect for your home and your schedule.</p></div>
+    <div class="pc"><div class="pnum">IV</div><div class="pname">Final Walkthrough</div><p class="pdesc">We walk through every detail with you at completion. We don't consider the job done until you're fully satisfied.</p></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="div-line"></div><div class="div-ornament">✦</div><div class="div-line"></div></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ci">
+    <div class="reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Request a Free <em>Estimate</em></h2>
+      <p class="lead">Ready to restore your home to its former glory? Reach out and we'll be in touch promptly.</p>
+      <div class="cinfo">
+        <div class="cit"><div class="cico">☎</div><div><div class="clab">Phone</div><a href="tel:5042747508" class="cval">(504) 274-7508</a><div class="csub">Call or text anytime</div></div></div>
+        <div class="cit"><div class="cico">✉</div><div><div class="clab">Email</div><a href="mailto:johnbennettluke@gmail.com" class="cval">johnbennettluke@gmail.com</a><div class="csub">We respond same day</div></div></div>
+        <div class="cit"><div class="cico">📍</div><div><div class="clab">Location</div><div class="cval">320 Broadway St, New Orleans, LA</div><div class="csub">Serving all of Greater New Orleans</div></div></div>
+        <div class="cit"><div class="cico">🕐</div><div><div class="clab">Hours</div><div class="cval">Monday – Saturday, 8AM – 6PM</div><div class="csub">Available for consultations anytime</div></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="cf" id="cForm" onsubmit="hs(event)">
+        <div class="fr">
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Your full name" required/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="(504) 555-0000"/></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com" required/></div>
+        <div class="fg"><label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Historic Restoration</option>
+            <option>Window & Door Restoration</option>
+            <option>Full Renovation</option>
+            <option>Interior / Exterior Painting</option>
+            <option>Masonry & Facade Work</option>
+            <option>General Contracting</option>
+            <option>Not Sure — Just Want a Consultation</option>
+          </select>
+        </div>
+        <div class="fg"><label>Tell Us About Your Home & Project</label><textarea placeholder="Describe your home and what you'd like done..."></textarea></div>
+        <button type="submit" class="fsub">Send My Estimate Request →</button>
+        <p class="fnote">We typically respond within a few hours.</p>
+        <div class="fsucc" id="fsucc">✦ Thank you — we'll be in touch soon about your free estimate.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="flog">Annunciation <span>Contracting</span></a>
+  <p class="fcopy">© 2024 Annunciation Contracting LLC · New Orleans, LA · Licensed & Insured</p>
+  <div class="fli"><a href="#services">Services</a><a href="#contact">Contact</a><a href="tel:5042747508">(504) 274-7508</a></div>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+function cm(){document.getElementById('mob').classList.remove('open');}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function hs(e){
+  e.preventDefault();
+  const b=e.target.querySelector('.fsub');
+  b.textContent='Sending...';b.disabled=true;
+  setTimeout(()=>{document.getElementById('fsucc').style.display='block';e.target.reset();b.textContent='Send My Estimate Request →';b.disabled=false;},1000);
+}
+</script>
+</body>
+</html>
